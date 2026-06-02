@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RecruitSMP Leaderboard</title>
-    <!-- Automatically refreshes the website page every 30 seconds -->
-    <meta http-equiv="refresh" content="30">
+    <meta http-equiv="refresh" content="20">
     <style>
         body { background-color: #0b111e; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 40px 20px; }
         .leaderboard-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
@@ -45,43 +44,38 @@
             <div class='header-player'>Player</div>
             <div>Tier</div>
         </div>
-        <!-- Live data rows inject here -->
-        <div id="leaderboard-rows" class="loading">Loading live server statistics...</div>
+        <div id="leaderboard-rows" class="loading">Loading server statistics data...</div>
     </div>
 
     <script>
         // ==========================================
-        //  CHANGE THIS KEY TO MATCH YOUR PASTE KEY!
+        // PUT THE AUTOMATIC GENERATED WEB ID HERE
         // ==========================================
-        const PASTE_KEY = "WDNFejT9"; 
+        const WEB_ID = "YOUR_WEB_ID_HERE"; 
 
         async function fetchLeaderboard() {
-            if (PASTE_KEY === "YOUR_PASTE_KEY_HERE") {
+            if (WEB_ID === "YOUR_WEB_ID_HERE") {
                 document.getElementById('leaderboard-rows').innerHTML = 
-                    "<div style='text-align:center; padding:20px; color:#eab308;'>Please update your PASTE_KEY in the index.html script line 47!</div>";
+                    "<div style='text-align:center; padding:20px; color:#eab308;'>Please update the WEB_ID variable at line 46 to complete deployment setup!</div>";
                 return;
             }
 
             try {
-                // Uses an open-source CORS proxy engine to load raw pastebin text seamlessly without errors
-                const targetUrl = "https://pastebin.com/raw/" + PASTE_KEY;
-                const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl));
+                const response = await fetch("https://api.myjson.online/v1/records/" + WEB_ID);
+                if (!response.ok) throw new Error('Data read failure context profile');
                 
-                if (!response.ok) throw new Error('Network error');
-                const data = await response.json();
-                
-                if (data.contents) {
-                    document.getElementById('leaderboard-rows').innerHTML = data.contents;
+                const resData = await response.json();
+                if (resData && resData.data && resData.data.html) {
+                    document.getElementById('leaderboard-rows').innerHTML = resData.data.html;
                 } else {
-                    throw new Error('Empty data content context');
+                    throw new Error('Data processing missing structural properties');
                 }
             } catch (error) {
                 document.getElementById('leaderboard-rows').innerHTML = 
-                    "<div style='text-align:center; padding:20px; color:#ef4444;'>Syncing live updates from server... Standby.</div>";
+                    "<div style='text-align:center; padding:20px; color:#ef4444;'>Waiting for live plugin uploads...</div>";
             }
         }
 
-        // Run instantly on load
         fetchLeaderboard();
     </script>
 </body>
